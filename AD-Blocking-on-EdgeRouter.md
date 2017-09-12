@@ -1,4 +1,4 @@
-You can add the AD Blocking [DNS Zone Blacklist](https://github.com/oznu/dns-zone-blacklist) to a [Ubiquiti EdgeRouter's](https://www.ubnt.com/edgemax/edgerouter-x/) dnsmasq configuration.
+It is possible to configure the [Ubiquiti EdgeRouter](https://www.ubnt.com/edgemax/edgerouter-x/) to block ads for your local network using the [DNS Zone Blacklist](https://github.com/oznu/dns-zone-blacklist).
 
 SSH into the router and set this script to run at a regular interval using cron.
 
