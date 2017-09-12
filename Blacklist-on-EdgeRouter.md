@@ -1,4 +1,6 @@
-This script can be setup to run using cron on an Ubiquiti EdgeRouter.
+You can add the AD Blocking [DNS Zone Blacklist](https://github.com/oznu/dns-zone-blacklist) to an [Ubiquiti EdgeRouter's](https://www.ubnt.com/edgemax/edgerouter-x/) dnsmasq configuration.
+
+SSH into the router and set this script to run at a regular interval using cron.
 
 ```shell
 #!/bin/sh
