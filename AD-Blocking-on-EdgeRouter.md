@@ -1,6 +1,10 @@
 It is possible to configure the [Ubiquiti EdgeRouter](https://www.ubnt.com/edgemax/edgerouter-x/) to block ads for your local network using the [DNS Zone Blacklist](https://github.com/oznu/dns-zone-blacklist).
 
-SSH into the router and set this script to run at a regular interval using cron.
+SSH into the router, switch user to root then create a new file using vi:
+
+```
+vi /etc/cron.hourly/dns-blacklist
+```
 
 ```shell
 #!/bin/sh
@@ -35,4 +39,15 @@ if [[ $? != 0 ]] ; then
   fi
 
 fi
+```
+
+Make the file executable:
+
+```
+chmod +x /etc/cron.hourly/dns-blacklist
+```
+Verify the script is listed when running this command:
+
+```
+run-parts --test /etc/cron.hourly
 ```
