@@ -1,10 +1,13 @@
 It is possible to configure the [Ubiquiti EdgeRouter](https://www.ubnt.com/edgemax/edgerouter-x/) to block ads for your local network using the [DNS Zone Blacklist](https://github.com/oznu/dns-zone-blacklist).
 
-SSH into the router, switch user to root then create a new file using vi:
+SSH into the router, switch user to root using `sudo su`, then download the `dns-blacklist` script:
 
 ```
-vi /etc/cron.hourly/dns-blacklist
+curl -o /config/scripts/dns-blacklist \
+  https://raw.githubusercontent.com/wiki/oznu/dns-zone-blacklist/scripts/dns-blacklist
 ```
+
+Verify that the file you downloaded contains this:
 
 ```shell
 #!/bin/sh
@@ -44,10 +47,31 @@ fi
 Make the file executable:
 
 ```
-chmod +x /etc/cron.hourly/dns-blacklist
+chmod +x /config/scripts/dns-blacklist
 ```
-Verify the script is listed when running this command:
+
+Execute the script:
 
 ```
-run-parts --test /etc/cron.hourly
+/config/scripts/dns-blacklist
 ```
+
+Enter configure mode and create a scheduled task:
+
+```shell
+configure
+
+# create new task for dns-blacklist
+set system task-scheduler task dns-blacklist-update executable path /config/scripts/dns-blacklist
+
+# set the update interval to 1 hour
+set system task-scheduler task dns-blacklist-update interval 1h
+
+# commit the changes
+commit
+
+# exit the configure shell
+exit
+```
+
+The script will only download the blacklist and restart the `dnsmasq` service if you don't have the latest updates. This will happen at most once per day when the [DNS Zone Blacklist](https://github.com/oznu/dns-zone-blacklist) project is updated with the latest data.
