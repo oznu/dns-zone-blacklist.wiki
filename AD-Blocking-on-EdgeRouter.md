@@ -50,28 +50,22 @@ Make the file executable:
 chmod +x /config/scripts/dns-blacklist
 ```
 
-Execute the script:
+Execute the script the first time to make sure it works:
 
 ```
 /config/scripts/dns-blacklist
 ```
 
-Enter configure mode and create a scheduled task:
+Link the file to the crontab:
 
-```shell
-configure
+```
+ln -s /config/scripts/dns-blacklist /etc/cron.hourly/dns-blacklist
+```
 
-# create new task for dns-blacklist
-set system task-scheduler task dns-blacklist-update executable path /config/scripts/dns-blacklist
+Verify the `dns-blacklist` script is listed when running this command:
 
-# set the update interval to 1 hour
-set system task-scheduler task dns-blacklist-update interval 1h
-
-# commit the changes
-commit
-
-# exit the configure shell
-exit
+```
+run-parts --test /etc/cron.hourly
 ```
 
 The script will only download the blacklist and restart the `dnsmasq` service if you don't have the latest updates. This will happen at most once per day when the [DNS Zone Blacklist](https://github.com/oznu/dns-zone-blacklist) project is updated with the latest data.
